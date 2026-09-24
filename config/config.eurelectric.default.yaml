@@ -94,6 +94,9 @@ countries:
 - SK
 
 electricity:
+  # Safer 10–50 MW French hydro gap-fill only. Query is required: `true`
+  # would also concat the existing UA/MD rows in data/custom_powerplants.csv.
+  custom_powerplants: 'Country == "FR"'
   renewable_carriers: [solar, solar-hsat, onwind, offwind-ac, offwind-dc, offwind-float, hydro]
   # No new OCGT/CCGT as Generators — fossil gas can only come from brownfield
   # capacity in `conventional_carriers`. NOTE: gas can still appear via the

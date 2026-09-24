@@ -35,3 +35,69 @@
 3678,Mironovskaya,Hard Coal,,PP,UA,815.0,,0.0,0.0,0.0,0.0,,,,,48.3407,38.4049,[nan],"{'GPD': ['WRI1005108'], 'CARMA': ['CARMA28679']}"
 3679,Kramatorskaya,Hard Coal,,PP,UA,120.0,,0.0,0.0,0.0,0.0,1974.0,,,,48.7477,37.5723,[nan],"{'GPD': ['WRI1075856'], 'CARMA': ['CARMA54560']}"
 3680,Chernihiv,Hard Coal,,PP,UA,200.0,,0.0,0.0,0.0,0.0,1968.0,,,,51.455,31.2602,[nan],"{'GPD': ['WRI1075853'], 'CARMA': ['CARMA8190']}"
+20001,Sampolo,Hydro,Reservoir,PP,FR,43.0,,0.0,0.0,0.0,0.0,1991.0,,,,41.941579,9.123091,[nan],{'ENERDATA': ['b8cf52d9-ba6e-11f0-bfed-b6f62e9dd5e9']}
+20002,Pizancon,Hydro,Reservoir,PP,FR,42.0,,0.0,0.0,0.0,0.0,1931.0,,,,45.038078,5.076591,[nan],{'ENERDATA': ['b8cf2b61-ba6e-11f0-be98-b6f62e9dd5e9']}
+20003,Belleville (Hauteluce),Hydro,Reservoir,PP,FR,40.6,,0.0,0.0,0.0,0.0,1925.0,,,,45.771864,6.632339,[nan],{'ENERDATA': ['b8ce786c-ba6e-11f0-b893-b6f62e9dd5e9']}
+20004,Bournillon,Hydro,Run-Of-River,PP,FR,37.0,,0.0,0.0,0.0,0.0,1952.0,,,,45.054186,5.432352,[nan],{'ENERDATA': ['b8ce84cc-ba6e-11f0-b8fd-b6f62e9dd5e9']}
+20005,Pradieres,Hydro,Reservoir,PP,FR,35.3,,0.0,0.0,0.0,0.0,1938.0,,,,42.9638699,1.6517812,[nan],{'ENERDATA': ['b8cf35b7-ba6e-11f0-bef1-b6f62e9dd5e9']}
+20006,Fond de France,Hydro,Reservoir,PP,FR,35.1,,0.0,0.0,0.0,0.0,1930.0,,,,45.283333,6.066667,[nan],{'ENERDATA': ['b8ceb682-ba6e-11f0-baa5-b6f62e9dd5e9']}
+20007,Coindre,Hydro,Reservoir,PP,FR,35.0,,0.0,0.0,0.0,0.0,1951.0,,,,46.0176329,5.002205,[nan],{'ENERDATA': ['b8ce9cae-ba6e-11f0-b9c9-b6f62e9dd5e9']}
+20008,Palaminy,Hydro,Reservoir,PP,FR,34.3,,0.0,0.0,0.0,0.0,1960.0,,,,43.203636,1.06974,[nan],{'ENERDATA': ['b8cf2297-ba6e-11f0-be4f-b6f62e9dd5e9']}
+20009,Migoelou,Hydro,Reservoir,PP,FR,33.9,,0.0,0.0,0.0,0.0,1959.0,,,,48.310403,-3.317758,[nan],{'ENERDATA': ['b8cf0d7b-ba6e-11f0-bd99-b6f62e9dd5e9']}
+20010,Valabres,Hydro,Run-Of-River,PP,FR,33.1,,0.0,0.0,0.0,0.0,1957.0,,,,43.4730682,5.4398844,[nan],{'ENERDATA': ['b8cf6ae1-ba6e-11f0-80b9-b6f62e9dd5e9']}
+20011,Carla,Hydro,Reservoir,PP,FR,32.7,,0.0,0.0,0.0,0.0,1958.0,,,,44.968356,1.680524,[nan],{'ENERDATA': ['b8ce8d23-ba6e-11f0-b942-b6f62e9dd5e9']}
+20012,Vintrou,Hydro,Reservoir,PP,FR,31.5,,0.0,0.0,0.0,0.0,1934.0,,,,43.525008,2.461591,[nan],{'ENERDATA': ['b8cf752a-ba6e-11f0-8110-b6f62e9dd5e9']}
+20013,Beyssac,Hydro,Reservoir,PP,FR,30.3,,0.0,0.0,0.0,0.0,1965.0,,,,45.37163,1.402087,[nan],{'ENERDATA': ['b8ce7b82-ba6e-11f0-b8ab-b6f62e9dd5e9']}
+20014,Monistrol d' Allier,Hydro,Reservoir,PP,FR,29.0,,0.0,0.0,0.0,0.0,1929.0,,,,44.969068,3.645515,[nan],{'ENERDATA': ['b8cf0faa-ba6e-11f0-bdac-b6f62e9dd5e9']}
+20015,Vanelle,Hydro,Reservoir,PP,FR,29.0,,0.0,0.0,0.0,0.0,1950.0,,,,47.4606179,1.880531,[nan],{'ENERDATA': ['b8cf6dea-ba6e-11f0-80d1-b6f62e9dd5e9']}
+20016,Campan,Hydro,Run-Of-River,PP,FR,28.5,,0.0,0.0,0.0,0.0,1954.0,,,,43.017149,0.177098,[nan],{'ENERDATA': ['b8ce8a9c-ba6e-11f0-b930-b6f62e9dd5e9']}
+20017,Eylie,Hydro,Reservoir,PP,FR,28.0,,0.0,0.0,0.0,0.0,1934.0,,,,42.835267,0.93491,[nan],{'ENERDATA': ['b8ceb29b-ba6e-11f0-ba83-b6f62e9dd5e9']}
+20018,Eygun Lescun,Hydro,Run-Of-River,PP,FR,27.5,,0.0,0.0,0.0,0.0,1933.0,,,,42.9372745,-0.5826383,[nan],{'ENERDATA': ['b8ceb27e-ba6e-11f0-ba82-b6f62e9dd5e9']}
+20019,Soulcem,Hydro,Reservoir,PP,FR,26.6,,0.0,0.0,0.0,0.0,1980.0,,,,42.6679441,1.4470937,[nan],{'ENERDATA': ['b8cf5b1e-ba6e-11f0-8034-b6f62e9dd5e9']}
+20020,Pressy,Hydro,Reservoir,PP,FR,26.2,,0.0,0.0,0.0,0.0,1956.0,,,,50.474763,2.395445,[nan],{'ENERDATA': ['b8cf36be-ba6e-11f0-befa-b6f62e9dd5e9']}
+20021,Saut de Sabo,Hydro,Run-Of-River,PP,FR,26.0,,0.0,0.0,0.0,0.0,1990.0,,,,43.9440998,2.2066802,[nan],{'ENERDATA': ['b8cf5553-ba6e-11f0-8002-b6f62e9dd5e9']}
+20022,Bois de Cure,Hydro,Reservoir,PP,FR,25.5,,0.0,0.0,0.0,0.0,1931.0,,,,47.41039,3.821085,[nan],{'ENERDATA': ['b8ce7f72-ba6e-11f0-b8ce-b6f62e9dd5e9']}
+20023,Baralet,Hydro,Reservoir,PP,FR,24.7,,0.0,0.0,0.0,0.0,1951.0,,,,43.502711,3.3153786,[nan],{'ENERDATA': ['b8ce7221-ba6e-11f0-b86a-b6f62e9dd5e9']}
+20024,Asasp,Hydro,Run-Of-River,PP,FR,24.5,,0.0,0.0,0.0,0.0,1962.0,,,,43.1245316,-0.6298922,[nan],{'ENERDATA': ['b8ce6bb9-ba6e-11f0-b832-b6f62e9dd5e9']}
+20025,St Julien Sur Garonne,Hydro,Run-Of-River,PP,FR,24.2,,0.0,0.0,0.0,0.0,1966.0,,,,43.244069,1.153579,[nan],{'ENERDATA': ['b8cf5da2-ba6e-11f0-804a-b6f62e9dd5e9']}
+20026,Vergne,Hydro,Run-Of-River,PP,FR,24.0,,0.0,0.0,0.0,0.0,2014.0,,,,46.072908,-0.519097,[nan],{'ENERDATA': ['b8cf709d-ba6e-11f0-80e9-b6f62e9dd5e9']}
+20027,Carbonne,Hydro,Run-Of-River,PP,FR,23.4,,0.0,0.0,0.0,0.0,1969.0,,,,43.294811,1.22576,[nan],{'ENERDATA': ['b8ce8ce9-ba6e-11f0-b940-b6f62e9dd5e9']}
+20028,Rivieres,Hydro,Reservoir,PP,FR,23.2,,0.0,0.0,0.0,0.0,1951.0,,,,45.753744,0.360167,[nan],{'ENERDATA': ['b8cf3fa7-ba6e-11f0-bf47-b6f62e9dd5e9']}
+20029,Brassac,Hydro,Reservoir,PP,FR,22.8,,0.0,0.0,0.0,0.0,1981.0,,,,43.629676,2.497829,[nan],{'ENERDATA': ['b8ce85e1-ba6e-11f0-b906-b6f62e9dd5e9']}
+20030,Beaufort,Hydro,Run-Of-River,PP,FR,22.0,,0.0,0.0,0.0,0.0,1921.0,,,,45.7171049,6.574292,[nan],{'ENERDATA': ['b8ce757b-ba6e-11f0-b880-b6f62e9dd5e9']}
+20031,Verney,Hydro,Run-Of-River,PP,FR,21.8,,0.0,0.0,0.0,0.0,1956.0,,,,46.064568,6.006251,[nan],{'ENERDATA': ['b8cf70f6-ba6e-11f0-80ec-b6f62e9dd5e9']}
+20032,Chevril,Hydro,Reservoir,PP,FR,20.1,,0.0,0.0,0.0,0.0,1954.0,,,,44.8752367,4.5373419,[nan],{'ENERDATA': ['b8ce98ce-ba6e-11f0-b9a8-b6f62e9dd5e9']}
+20033,Takamaka,Hydro,Run-Of-River,PP,FR,20.0,,0.0,0.0,0.0,0.0,1969.0,,,,44.298118,0.118319,[nan],{'ENERDATA': ['b8cffa6a-ba6e-11f0-858c-b6f62e9dd5e9']}
+20034,Fayet,Hydro,Run-Of-River,PP,FR,19.4,,0.0,0.0,0.0,0.0,1985.0,,,,49.867932,3.251269,[nan],{'ENERDATA': ['b8ceb3bc-ba6e-11f0-ba8d-b6f62e9dd5e9']}
+20035,Croux (La),Hydro,Reservoir,PP,FR,18.9,,0.0,0.0,0.0,0.0,1982.0,,,,50.67732,3.148719,[nan],{'ENERDATA': ['b8cea70b-ba6e-11f0-ba1e-b6f62e9dd5e9']}
+20036,Bioge,Hydro,Reservoir,PP,FR,18.8,,0.0,0.0,0.0,0.0,1930.0,,,,46.324481,6.58646,[nan],{'ENERDATA': ['b8ce7ca2-ba6e-11f0-b8b5-b6f62e9dd5e9']}
+20037,Fabian,Hydro,Run-Of-River,PP,FR,18.4,,0.0,0.0,0.0,0.0,1955.0,,,,43.969705,-0.250585,[nan],{'ENERDATA': ['b8ceb2d5-ba6e-11f0-ba85-b6f62e9dd5e9']}
+20038,Sauces,Hydro,Run-Of-River,PP,FR,18.0,,0.0,0.0,0.0,0.0,1963.0,,,,47.21544,2.4840939,[nan],{'ENERDATA': ['b8cf547f-ba6e-11f0-bffb-b6f62e9dd5e9']}
+20039,Mouthier,Hydro,Run-Of-River,PP,FR,17.4,,0.0,0.0,0.0,0.0,1920.0,,,,47.040263,6.274817,[nan],{'ENERDATA': ['b8cf18f1-ba6e-11f0-bdfc-b6f62e9dd5e9']}
+20040,Teillet ( Argenty),Hydro,Reservoir,PP,FR,16.8,,0.0,0.0,0.0,0.0,1965.0,,,,46.2675917,2.5224056,[nan],{'ENERDATA': ['b8cf622d-ba6e-11f0-806e-b6f62e9dd5e9']}
+20041,Jourdanie,Hydro,Reservoir,PP,FR,16.7,,0.0,0.0,0.0,0.0,1931.0,,,,48.8008219,-0.851068,[nan],{'ENERDATA': ['b8cecee5-ba6e-11f0-bb7a-b6f62e9dd5e9']}
+20042,Ance du Nord,Hydro,Reservoir,PP,FR,16.3,,0.0,0.0,0.0,0.0,1975.0,,,,50.45428,2.045451,[nan],{'ENERDATA': ['b8ce66ff-ba6e-11f0-b808-b6f62e9dd5e9']}
+20043,Gesse,Hydro,Run-Of-River,PP,FR,16.0,,0.0,0.0,0.0,0.0,2021.0,,,,43.2953175,0.6584285,[nan],{'ENERDATA': ['b8cebff5-ba6e-11f0-baf8-b6f62e9dd5e9']}
+20044,Luzech,Hydro,Run-Of-River,PP,FR,15.8,,0.0,0.0,0.0,0.0,1952.0,,,,44.476911,1.289267,[nan],{'ENERDATA': ['b8cf0341-ba6e-11f0-bd40-b6f62e9dd5e9']}
+20045,Sovenzia,Hydro,Reservoir,PP,FR,15.3,,0.0,0.0,0.0,0.0,1985.0,,,,42.324086,9.0179449,[nan],{'ENERDATA': ['b8cf5c43-ba6e-11f0-803e-b6f62e9dd5e9']}
+20046,Salelles,Hydro,Reservoir,PP,FR,15.2,,0.0,0.0,0.0,0.0,1970.0,,,,44.418878,4.103967,[nan],{'ENERDATA': ['b8cf51cf-ba6e-11f0-bfe4-b6f62e9dd5e9']}
+20047,Guerledan hydro,Hydro,Reservoir,PP,FR,15.0,,0.0,0.0,0.0,0.0,2014.0,,,,48.204167,-3.05,[nan],{'ENERDATA': ['b8cec683-ba6e-11f0-bb31-b6f62e9dd5e9']}
+20048,Hauteluce,Hydro,Reservoir,PP,FR,14.8,,0.0,0.0,0.0,0.0,1964.0,,,,45.75054,6.585506,[nan],{'ENERDATA': ['b8ceca4f-ba6e-11f0-bb52-b6f62e9dd5e9']}
+20049,Camon,Hydro,Run-Of-River,PP,FR,14.2,,0.0,0.0,0.0,0.0,1932.0,,,,43.021881,1.966245,[nan],{'ENERDATA': ['b8ce8a62-ba6e-11f0-b92e-b6f62e9dd5e9']}
+20050,Pont de la Reine,Hydro,Run-Of-River,PP,FR,14.1,,0.0,0.0,0.0,0.0,1949.0,,,,43.9584214,6.7339688,[nan],{'ENERDATA': ['b8cf3205-ba6e-11f0-bed1-b6f62e9dd5e9']}
+20051,Saillant,Hydro,Reservoir,PP,FR,14.1,,0.0,0.0,0.0,0.0,1928.0,,,,45.456233,3.914091,[nan],{'ENERDATA': ['b8cf4460-ba6e-11f0-bf70-b6f62e9dd5e9']}
+20052,Versilhac,Hydro,Reservoir,PP,FR,13.6,,0.0,0.0,0.0,0.0,1948.0,,,,45.155688,4.183566,[nan],{'ENERDATA': ['b8cf714d-ba6e-11f0-80ef-b6f62e9dd5e9']}
+20053,St Marc,Hydro,Reservoir,PP,FR,13.5,,0.0,0.0,0.0,0.0,1929.0,,,,45.919953,1.442113,[nan],{'ENERDATA': ['b8cf5df9-ba6e-11f0-804d-b6f62e9dd5e9']}
+20054,Vallieres,Hydro,Reservoir,PP,FR,13.5,,0.0,0.0,0.0,0.0,1930.0,,,,45.902416,5.935814,[nan],{'ENERDATA': ['b8cf6d75-ba6e-11f0-80cd-b6f62e9dd5e9']}
+20055,Mauzac,Hydro,Run-Of-River,PP,FR,13.2,,0.0,0.0,0.0,0.0,1922.0,,,,44.8806486,0.7770529,[nan],{'ENERDATA': ['b8cf09fd-ba6e-11f0-bd7b-b6f62e9dd5e9']}
+20056,Corsica,Hydro,Reservoir,PP,FR,13.0,,0.0,0.0,0.0,0.0,1970.0,,,,42.0396042,9.0128926,[nan],{'ENERDATA': ['b8cea05b-ba6e-11f0-b9e9-b6f62e9dd5e9']}
+20057,Baous,Hydro,Reservoir,PP,FR,12.7,,0.0,0.0,0.0,0.0,1943.0,,,,43.750789,7.137608,[nan],{'ENERDATA': ['b8ce71f7-ba6e-11f0-b869-b6f62e9dd5e9']}
+20058,Saint Beron,Hydro,Run-Of-River,PP,FR,12.6,,0.0,0.0,0.0,0.0,2014.0,,,,45.501377,5.729497,[nan],{'ENERDATA': ['b8cf4651-ba6e-11f0-bf81-b6f62e9dd5e9']}
+20059,Rageat,Hydro,Run-Of-River,PP,FR,12.5,,0.0,0.0,0.0,0.0,1941.0,,,,46.227237,4.3287756,[nan],{'ENERDATA': ['b8cf3b92-ba6e-11f0-bf24-b6f62e9dd5e9']}
+20060,Refrain,Hydro,Reservoir,PP,FR,12.3,,0.0,0.0,0.0,0.0,2014.0,,,,47.179249,6.850453,[nan],{'ENERDATA': ['b8cf3d41-ba6e-11f0-bf32-b6f62e9dd5e9']}
+20061,Glandon,Hydro,Run-Of-River,PP,FR,11.8,,0.0,0.0,0.0,0.0,1925.0,,,,45.478353,1.22744,[nan],{'ENERDATA': ['b8cec0c0-ba6e-11f0-baff-b6f62e9dd5e9']}
+20062,Fos,Hydro,Reservoir,PP,FR,10.6,,0.0,0.0,0.0,0.0,1970.0,,,,43.437882,4.945711,[nan],{'ENERDATA': ['b8ceb98d-ba6e-11f0-bac0-b6f62e9dd5e9']}
+20063,Cassagne,Hydro,Reservoir,PP,FR,10.5,,0.0,0.0,0.0,0.0,1944.0,,,,43.122619,0.989226,[nan],{'ENERDATA': ['b8ce8d5d-ba6e-11f0-b944-b6f62e9dd5e9']}
+20064,Chatelus,Hydro,Reservoir,PP,FR,10.2,,0.0,0.0,0.0,0.0,1930.0,,,,46.192954,3.733471,[nan],{'ENERDATA': ['b8ce9575-ba6e-11f0-b98b-b6f62e9dd5e9']}
+20065,Drac Inferieur,Hydro,Run-Of-River,PP,FR,10.1,,0.0,0.0,0.0,0.0,1931.0,,,,45.1483851,5.7004936,[nan],{'ENERDATA': ['b8ceac35-ba6e-11f0-ba4b-b6f62e9dd5e9']}
+20066,Borderes,Hydro,Run-Of-River,PP,FR,10.0,,0.0,0.0,0.0,0.0,1948.0,,,,43.2009929,-0.22169,[nan],{'ENERDATA': ['b8ce821b-ba6e-11f0-b8e5-b6f62e9dd5e9']}
