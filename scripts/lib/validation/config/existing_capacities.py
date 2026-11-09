@@ -57,6 +57,10 @@ class ExistingCapacitiesConfig(ConfigModel):
         10,
         description="Capacities (MW) of generators and links below threshold are removed during add_existing_capacities.",
     )
+    existing_lifetime: dict[str, float] = Field(
+        default_factory=dict,
+        description="Lifetime (years) per carrier for existing plants without a decommissioning date, e.g. {CCGT: 35, OCGT: 35}. Empty: use the technology lifetime from costs.",
+    )
     default_heating_lifetime: int = Field(
         20,
         description="Default lifetime for heating technologies (years).",

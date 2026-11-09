@@ -2553,6 +2553,13 @@
           "description": "Capacities (MW) of generators and links below threshold are removed during add_existing_capacities.",
           "type": "number"
         },
+        "existing_lifetime": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "description": "Lifetime (years) per carrier for existing plants without a decommissioning date, e.g. {CCGT: 35, OCGT: 35}. Empty: use the technology lifetime from costs.",
+          "type": "object"
+        },
         "default_heating_lifetime": {
           "default": 20,
           "description": "Default lifetime for heating technologies (years).",
@@ -5640,6 +5647,11 @@
           "default": true,
           "description": "If true, subtract fixed existing battery capacity from the minimum requirement before applying constraints.",
           "type": "boolean"
+        },
+        "home_battery_min_hours": {
+          "default": 0.0,
+          "description": "Minimum energy-to-power ratio (hours) of newly built home batteries: store energy >= hours x charger power. 0 disables the constraint.",
+          "type": "number"
         }
       }
     },
@@ -11374,6 +11386,13 @@
           "description": "Capacities (MW) of generators and links below threshold are removed during add_existing_capacities.",
           "type": "number"
         },
+        "existing_lifetime": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "description": "Lifetime (years) per carrier for existing plants without a decommissioning date, e.g. {CCGT: 35, OCGT: 35}. Empty: use the technology lifetime from costs.",
+          "type": "object"
+        },
         "default_heating_lifetime": {
           "default": 20,
           "description": "Default lifetime for heating technologies (years).",
@@ -12595,6 +12614,11 @@
           "default": true,
           "description": "If true, subtract fixed existing battery capacity from the minimum requirement before applying constraints.",
           "type": "boolean"
+        },
+        "home_battery_min_hours": {
+          "default": 0.0,
+          "description": "Minimum energy-to-power ratio (hours) of newly built home batteries: store energy >= hours x charger power. 0 disables the constraint.",
+          "type": "number"
         }
       }
     },

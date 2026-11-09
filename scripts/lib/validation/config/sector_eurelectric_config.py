@@ -309,6 +309,13 @@ class SectorEurelectricConfigUpdater(ConfigUpdater):
                     description="If true, subtract fixed existing battery capacity from the minimum requirement before applying constraints.",
                 ),
             ),
+            home_battery_min_hours=(
+                float,
+                Field(
+                    0.0,
+                    description="Minimum energy-to-power ratio (hours) of newly built home batteries: store energy >= hours x charger power. 0 disables the constraint.",
+                ),
+            ),
         )
 
         return self._apply_updates(

@@ -27,7 +27,8 @@ def restrict_heat_pumps(n, snapshots, snakemake):
     - For 'added capacity' constraints, links are filtered to extendable only.
     - For 'supplied heat' constraints, extendability is ignored.
     - For 'used electricity' constraints, extendability is ignored.
-    - If no links match a rule, a hard error is raised.
+    - If no links match a rule, that row is skipped (e.g. CY/MT are in the
+      bounds file but not in the Eurelectric country list).
     """
 
     def _read_heat_pump_bounds(path: str, planning_horizon: int):
@@ -105,11 +106,15 @@ def restrict_heat_pumps(n, snapshots, snakemake):
             matched_links = n.links.loc[matched_links].query("`p_nom_extendable` == True").index
 
         if matched_links.empty:
-            logger.debug(f"Custom heat pump constraint "
-                         f"{row_id} has no Links matching the regex '{regex}' "
-                         f"(planning_horizon={snakemake.wildcards['planning_horizons']}, "
-                         f"constraint_type={constraint_type}).")
-
+            logger.warning(
+                "Custom heat pump constraint %s has no Links matching %r "
+                "(planning_horizon=%s, constraint_type=%s). Skipping.",
+                row_id,
+                regex,
+                snakemake.wildcards["planning_horizons"],
+                constraint_type,
+            )
+            continue
 
         # Limit the additional capacity added in the model run
         if constraint_type == "added capacity":
@@ -173,6 +178,33 @@ def restrict_heat_pumps(n, snapshots, snakemake):
         )
 
 
+def home_battery_min_duration(n, snapshots, snakemake):
+    """
+    Newly built home batteries must store at least ``hours`` x their charger power.
+
+    The home-battery capacity floor (``battery_p_nom_min``) applies to the charger and
+    discharger links only. Without this constraint the model can meet the floor with
+    inverters and almost no storage behind them.
+    """
+    hours = float(snakemake.config.get("sector", {}).get("home_battery_min_hours", 0) or 0)
+    if hours <= 0:
+        return
+    stores = n.stores.query("carrier == 'home battery' and e_nom_extendable")
+    chargers = n.links.query("carrier == 'home battery charger' and p_nom_extendable")
+    charger_at_bus = pd.Series(chargers.index, index=chargers.bus1)
+    m = n.model
+    count = 0
+    for store, bus in stores.bus.items():
+        if bus not in charger_at_bus.index:
+            continue
+        m.add_constraints(
+            m["Store-e_nom"].loc[store] - hours * m["Link-p_nom"].loc[charger_at_bus[bus]] >= 0,
+            name=f"home_battery_min_duration-{store}",
+        )
+        count += 1
+    logger.info(f"Home battery minimum duration: {hours} h on {count} extendable home batteries")
+
+
 def custom_extra_functionality(n, snapshots, snakemake):
     """
     Add custom extra functionality constraints.
@@ -181,3 +213,6 @@ def custom_extra_functionality(n, snapshots, snakemake):
     # Restrict the capacity expansion of heat pump groups
     # as well as the annual generation from heat pumps
     restrict_heat_pumps(n, snapshots, snakemake)
+
+    # Home batteries: store energy >= min hours x charger power
+    home_battery_min_duration(n, snapshots, snakemake)

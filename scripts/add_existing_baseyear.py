@@ -160,6 +160,7 @@ def add_power_capacities_installed_before_baseyear(
     capacity_threshold: float,
     lifetime_values: dict[str, float],
     renewable_carriers: list[str],
+    existing_lifetime: dict[str, float] | None = None,
 ) -> None:
     """
     Add power generation capacities installed before base year.
@@ -184,6 +185,9 @@ def add_power_capacities_installed_before_baseyear(
         Default values for missing data
     renewable_carriers: list
         List of renewable carriers in the network
+    existing_lifetime : dict, optional
+        Lifetime (years) per carrier used to estimate missing decommissioning
+        dates of existing plants, instead of the technology lifetime from costs
     """
     logger.debug(f"Adding power capacities installed before {baseyear}")
 
@@ -229,10 +233,12 @@ def add_power_capacities_installed_before_baseyear(
     )
     df_agg.dropna(subset="DateIn", inplace=True)
 
-    # Estimate missing DateOut
-    df_agg["DateOut"] = df_agg.DateOut.combine_first(
-        df_agg.DateIn + df_agg.Fueltype.map(costs.lifetime).fillna(30)
-    )
+    # Estimate missing DateOut; existing_lifetime (e.g. {CCGT: 35}) replaces the
+    # technology lifetime used to cost new plants for existing ones only
+    lifetime = df_agg.Fueltype.map(costs.lifetime)
+    if existing_lifetime:
+        lifetime = df_agg.Fueltype.map(existing_lifetime).fillna(lifetime)
+    df_agg["DateOut"] = df_agg.DateOut.combine_first(df_agg.DateIn + lifetime.fillna(30))
 
     # include renewables in df_agg
     add_existing_renewables(
@@ -804,6 +810,7 @@ if __name__ == "__main__":
         capacity_threshold=snakemake.params.existing_capacities["threshold_capacity"],
         lifetime_values=snakemake.params.costs["fill_values"],
         renewable_carriers=renewable_carriers,
+        existing_lifetime=snakemake.params.existing_capacities.get("existing_lifetime"),
     )
 
     if options["heating"]:
