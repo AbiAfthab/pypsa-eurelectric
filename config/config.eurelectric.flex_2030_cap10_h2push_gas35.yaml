@@ -1,0 +1,42 @@
+# SPDX-FileCopyrightText: Contributors to PyPSA-Eurelectric
+#
+# SPDX-License-Identifier: CC0-1.0
+#
+# Flex_2030_cap10_H2push with a 35-year lifetime for existing gas plants
+# (CCGT/OCGT without a decommissioning date) instead of the 25-year technology
+# lifetime used to cost new plants. Reference: Parsons Brinckerhoff for DECC
+# (2014) "Coal and Gas Assumptions": nominal 25-year design life, technically
+# extendable by a further 10 years. New-build gas keeps the 25-year lifetime.
+#
+# Inputs are copied from Flex_2030_cap10_H2push except resources/.../networks,
+# which must be rebuilt because existing plants are added in add_existing_baseyear.
+#
+#   snakemake -call --cores 4 \
+#     --configfile config/config.eurelectric.default.yaml config/config.eurelectric.flex_2030_cap10_h2push_gas35.yaml \
+#     -- \
+#     results/2026-05-24/Flex_2030_cap10_H2push_gas35/networks/base_s_37___2040.nc
+
+run:
+  name: "Flex_2030_cap10_H2push_gas35"
+
+scenario:
+  planning_horizons:
+    - 2030
+    - 2040
+
+costs:
+  custom_cost_fn: data/custom_costs_h2push.csv
+
+existing_capacities:
+  existing_lifetime:
+    CCGT: 35
+    OCGT: 35
+
+sector:
+  battery_p_nom_min_file: data/battery_p_nom_min_09.csv
+  imports:
+    limit: 240
+
+solving:
+  agg_p_nom_limits:
+    file: data/agg_p_nom_validated_cap_MODALIA_10.csv
