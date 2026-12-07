@@ -1,0 +1,43 @@
+# SPDX-FileCopyrightText: Contributors to PyPSA-Eurelectric
+#
+# SPDX-License-Identifier: CC0-1.0
+#
+# MODALIA rerun (v11), flex. Identical to the reference run
+# config.eurelectric.flex_2030_cap10_h2push_gas35.yaml except for two input files:
+#   - RES min/max:    data/agg_p_nom_validated_cap_MODALIA_11.csv
+#   - battery floors: data/battery_p_nom_min_11.csv
+# Both are built from the v10 files by scripts/eurelectric/build_modalia_v11_inputs.py
+# using data/modalia_v11_overrides.csv; see feedback/modalia_v11_changes.md.
+#
+# Use a fresh resources folder (new run name): the battery floors are applied in
+# prepare_sector_network, so prepared networks must not be reused from v10.
+#
+#   snakemake -call --cores 4 \
+#     --configfile config/config.eurelectric.default.yaml config/config.eurelectric.flex_2030_cap11_h2push_gas35.yaml \
+#     -- \
+#     results/2026-05-24/Flex_2030_cap11_H2push_gas35/networks/base_s_37___2040.nc
+
+run:
+  name: "Flex_2030_cap11_H2push_gas35"
+
+scenario:
+  planning_horizons:
+    - 2030
+    - 2040
+
+costs:
+  custom_cost_fn: data/custom_costs_h2push.csv
+
+existing_capacities:
+  existing_lifetime:
+    CCGT: 35
+    OCGT: 35
+
+sector:
+  battery_p_nom_min_file: data/battery_p_nom_min_11.csv
+  imports:
+    limit: 240
+
+solving:
+  agg_p_nom_limits:
+    file: data/agg_p_nom_validated_cap_MODALIA_11.csv
