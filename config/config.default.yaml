@@ -617,6 +617,7 @@ existing_capacities:
   # Lifetime (years) per carrier for existing plants without a decommissioning
   # date, e.g. {CCGT: 35, OCGT: 35}. Empty: use the technology lifetime from costs.
   existing_lifetime: {}
+  retrofit_date_carriers: []
   default_heating_lifetime: 20
   conventional_carriers:
   - lignite
@@ -1022,6 +1023,8 @@ sector:
   battery_p_nom_min_file: data/battery_p_nom_min.csv
   battery_p_nom_min_include_existing: true
   home_battery_min_hours: 0
+  gas_p_nom_min_enable: false
+  gas_p_nom_min_file: data/gas_p_nom_min.csv
 
 # docs in https://pypsa-eur.readthedocs.io/en/latest/configuration.html#industry
 industry:

@@ -316,6 +316,20 @@ class SectorEurelectricConfigUpdater(ConfigUpdater):
                     description="Minimum energy-to-power ratio (hours) of newly built home batteries: store energy >= hours x charger power. 0 disables the constraint.",
                 ),
             ),
+            gas_p_nom_min_enable=(
+                bool,
+                Field(
+                    False,
+                    description="Enable per-country minimum gas power capacity (existing + new OCGT, CCGT and gas CHP, in MW electric), applied in custom_extra_functionality.",
+                ),
+            ),
+            gas_p_nom_min_file=(
+                str,
+                Field(
+                    "data/gas_p_nom_min.csv",
+                    description="CSV file with per-country minimum gas power capacity (MW electric); same layout as the battery floor file, carrier 'gas'.",
+                ),
+            ),
         )
 
         return self._apply_updates(

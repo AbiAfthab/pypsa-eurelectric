@@ -8,6 +8,8 @@ Applies the cell-level changes listed in ``data/modalia_v11_overrides.csv`` to
 
 - ``data/agg_p_nom_validated_cap_MODALIA_10.csv`` -> ``..._MODALIA_11.csv`` (RES min/max)
 - ``data/battery_p_nom_min_09.csv`` -> ``data/battery_p_nom_min_11.csv`` (battery floors)
+- ``data/gas_p_nom_min_template.csv`` (header only) -> ``data/gas_p_nom_min_11.csv``
+  (per-country gas power floors, MW electric)
 
 Safety rules:
 - the source files are never modified;
@@ -45,6 +47,10 @@ FILES = {
         ROOT / "data/battery_p_nom_min_09.csv",
         ROOT / "data/battery_p_nom_min_11.csv",
     ),
+    "gas": (
+        ROOT / "data/gas_p_nom_min_template.csv",
+        ROOT / "data/gas_p_nom_min_11.csv",
+    ),
 }
 REPORT = ROOT / "feedback/modalia_v11_changes.md"
 BATTERY_CARRIERS = {"battery", "home battery"}
@@ -66,7 +72,7 @@ def write_rows(path: Path, rows: list[list[str]], newline: str) -> None:
 def n_header_rows(rows: list[list[str]]) -> int:
     # RES file: year row, min/max row, "country,carrier" row.
     # Battery file: year row, "country,carrier,min,max,..." row.
-    return 3 if rows[2][:2] == ["country", "carrier"] else 2
+    return 3 if len(rows) > 2 and rows[2][:2] == ["country", "carrier"] else 2
 
 
 def column_index(rows: list[list[str]], year: str, bound: str) -> int:
@@ -161,6 +167,16 @@ def check_battery(path: Path) -> None:
     assert not decreasing.any(), f"Floors decrease over time:\n{mins[decreasing]}"
 
 
+def check_gas(path: Path) -> None:
+    # Same read as custom_extra_functionality.gas_capacity_floor.
+    df = pd.read_csv(path, index_col=[0, 1], header=[0, 1])
+    assert df.index.is_unique, f"Duplicate (country, carrier) rows in {path.name}"
+    carriers = set(df.index.get_level_values(1))
+    assert carriers <= {"gas"}, f"Unknown carriers {carriers - {'gas'}}"
+    mins = df.xs("min", axis=1, level=1).apply(pd.to_numeric, errors="coerce")
+    assert (mins.fillna(0) >= 0).all().all(), "Negative gas floor"
+
+
 def write_report(log: list[dict]) -> None:
     lines = [
         "# MODALIA v11 input changes",
@@ -196,6 +212,7 @@ def main() -> int:
         write_rows(dst, rows, newline)
     check_res(outputs["res"][0])
     check_battery(outputs["battery"][0])
+    check_gas(outputs["gas"][0])
     write_report(log)
 
     for r in log:

@@ -16,3 +16,9 @@ battery,BG,battery,2050,min,560,6300,As 2030,Floor must not decrease over time
 battery,RO,battery,2030,min,1000,2000,ERAA 2026 post-CfE NECP-Based: 2 GW in 2030 (quoted by PPC),Floor = max(installed; ERAA)
 battery,RO,battery,2035,min,1000,2000,ERAA 2026 post-CfE NECP-Based: 2 GW in 2035 (quoted by PPC),Floor = max(installed; ERAA)
 battery,RO,battery,2040,min,1500,2000,Held at the 2035 ERAA value,Floor must not decrease over time
+gas,RO,gas,2030,min,,5500,ERAA 2026 post-CfE NECP-Based: 5.5 GW in 2030 (quoted by PPC); ENTSO-E ~2.3 GW installed today,Non-member country: floor = ERAA; model keeps only 0.4 GW because RO units are 1960s-70s and new CCGTs (commissioned from 2026) are filtered out
+gas,RO,gas,2035,min,,5500,ERAA 2026 post-CfE NECP-Based: 5.5 GW in 2035 (quoted by PPC),Non-member country: floor = ERAA
+gas,RO,gas,2040,min,,5500,Held at the 2035 ERAA value,PROVISIONAL: 2035 value held for 2040 until the 2040 rule is decided
+gas,HU,gas,2030,min,,4500,ERAA 2026 post-CfE NECP-Based: 4.5 GW in 2030 (quoted by PPC); ENTSO-E ~3.1 GW installed today,Non-member country: floor = ERAA
+gas,HU,gas,2035,min,,4000,ERAA 2026 post-CfE NECP-Based: 4.0 GW in 2035 (TP scenario: 2.5 GW) (quoted by PPC),Non-member country: floor = ERAA NECP-Based
+gas,HU,gas,2040,min,,4000,Held at the 2035 ERAA value,PROVISIONAL: 2035 value held for 2040 until the 2040 rule is decided

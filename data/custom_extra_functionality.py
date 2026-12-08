@@ -296,6 +296,69 @@ def home_battery_min_duration(n, snapshots, snakemake):
     logger.info(f"Home battery minimum duration: {hours} h on {count} extendable home batteries")
 
 
+def gas_capacity_floor(n, snapshots, snakemake):
+    """
+    Per-country minimum gas power capacity, in MW electric.
+
+    Counts every link that burns gas and feeds the electricity bus (OCGT, CCGT,
+    gas CHP with or without CC): fixed capacity of existing plants plus the
+    extendable capacity built in this horizon, each times its efficiency.
+    Where existing plants already meet the floor, no constraint is added; else
+    the model must build new gas capacity to close the gap.
+
+    Enabled with ``sector.gas_p_nom_min_enable``; values from
+    ``sector.gas_p_nom_min_file`` (index country, carrier ``gas``; header rows
+    year x min/max, like the battery floor file). Empty cells are skipped.
+    """
+    sector = snakemake.config.get("sector", {})
+    if not sector.get("gas_p_nom_min_enable", False):
+        return
+
+    year = snakemake.wildcards["planning_horizons"]
+    table = pd.read_csv(sector["gas_p_nom_min_file"], index_col=[0, 1], header=[0, 1])
+    year_key = next((k for k in (str(year), int(year)) if k in table.columns.get_level_values(0)), None)
+    if year_key is None:
+        logger.info(f"Gas capacity floor: no values for {year} in {sector['gas_p_nom_min_file']}")
+        return
+    floors = pd.to_numeric(table[year_key]["min"], errors="coerce").dropna()
+    unknown = set(floors.index.get_level_values(1)) - {"gas"}
+    if unknown:
+        raise ValueError(f"Gas capacity floor: unknown carriers {sorted(unknown)}")
+
+    links = n.links
+    gas_to_power = links[
+        links.bus0.map(n.buses.carrier).eq("gas")
+        & links.bus1.map(n.buses.carrier).eq("AC")
+    ]
+    country = gas_to_power.bus1.map(n.buses.country)
+    m = n.model
+    for (ct, _), floor_mw in floors.items():
+        in_ct = gas_to_power[country == ct]
+        fixed = in_ct[~in_ct.p_nom_extendable]
+        ext = in_ct[in_ct.p_nom_extendable]
+        existing_mw = (fixed.p_nom * fixed.efficiency).sum()
+        gap = floor_mw - existing_mw
+        if gap <= 0:
+            logger.info(
+                f"Gas capacity floor {ct} {year}: existing {existing_mw / 1e3:.2f} GW "
+                f">= floor {floor_mw / 1e3:.2f} GW, no constraint"
+            )
+            continue
+        if ext.empty:
+            logger.warning(
+                f"Gas capacity floor {ct} {year}: {gap / 1e3:.2f} GW missing but no "
+                "extendable gas plants in this country; floor not applied"
+            )
+            continue
+        lhs = sum(eff * m["Link-p_nom"].loc[name] for name, eff in ext.efficiency.items())
+        m.add_constraints(lhs >= gap, name=f"gas_capacity_floor-{ct}")
+        logger.info(
+            f"Gas capacity floor {ct} {year}: existing {existing_mw / 1e3:.2f} GW, "
+            f"floor {floor_mw / 1e3:.2f} GW -> at least {gap / 1e3:.2f} GW new "
+            f"({len(ext)} extendable links)"
+        )
+
+
 def custom_extra_functionality(n, snapshots, snakemake):
     """
     Add custom extra functionality constraints.
@@ -311,3 +374,7 @@ def custom_extra_functionality(n, snapshots, snakemake):
 
     # Home batteries: store energy >= min hours x charger power
     home_battery_min_duration(n, snapshots, snakemake)
+
+    # Per-country minimum gas power capacity (no-op unless
+    # sector.gas_p_nom_min_enable is true)
+    gas_capacity_floor(n, snapshots, snakemake)

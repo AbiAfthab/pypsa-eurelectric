@@ -161,6 +161,7 @@ def add_power_capacities_installed_before_baseyear(
     lifetime_values: dict[str, float],
     renewable_carriers: list[str],
     existing_lifetime: dict[str, float] | None = None,
+    retrofit_date_carriers: list[str] | None = None,
 ) -> None:
     """
     Add power generation capacities installed before base year.
@@ -188,6 +189,9 @@ def add_power_capacities_installed_before_baseyear(
     existing_lifetime : dict, optional
         Lifetime (years) per carrier used to estimate missing decommissioning
         dates of existing plants, instead of the technology lifetime from costs
+    retrofit_date_carriers : list, optional
+        Carriers (e.g. ["CCGT", "OCGT"]) whose missing decommissioning date is
+        counted from the later of DateIn and DateRetrofit (refurbished plants)
     """
     logger.debug(f"Adding power capacities installed before {baseyear}")
 
@@ -238,7 +242,22 @@ def add_power_capacities_installed_before_baseyear(
     lifetime = df_agg.Fueltype.map(costs.lifetime)
     if existing_lifetime:
         lifetime = df_agg.Fueltype.map(existing_lifetime).fillna(lifetime)
-    df_agg["DateOut"] = df_agg.DateOut.combine_first(df_agg.DateIn + lifetime.fillna(30))
+    # Count the lifetime of refurbished plants from their retrofit date
+    lifetime_start = df_agg.DateIn
+    if retrofit_date_carriers and "DateRetrofit" in df_agg:
+        retrofitted = df_agg.Fueltype.isin(retrofit_date_carriers) & (
+            df_agg.DateRetrofit > df_agg.DateIn
+        )
+        lifetime_start = lifetime_start.where(~retrofitted, df_agg.DateRetrofit)
+        logger.info(
+            "Lifetime counted from retrofit date for %d %s units (%.1f GW)",
+            retrofitted.sum(),
+            "/".join(retrofit_date_carriers),
+            df_agg.loc[retrofitted, "Capacity"].sum() / 1e3,
+        )
+    df_agg["DateOut"] = df_agg.DateOut.combine_first(
+        lifetime_start + lifetime.fillna(30)
+    )
 
     # include renewables in df_agg
     add_existing_renewables(
@@ -811,6 +830,9 @@ if __name__ == "__main__":
         lifetime_values=snakemake.params.costs["fill_values"],
         renewable_carriers=renewable_carriers,
         existing_lifetime=snakemake.params.existing_capacities.get("existing_lifetime"),
+        retrofit_date_carriers=snakemake.params.existing_capacities.get(
+            "retrofit_date_carriers"
+        ),
     )
 
     if options["heating"]:

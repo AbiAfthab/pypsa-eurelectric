@@ -3,11 +3,16 @@
 # SPDX-License-Identifier: CC0-1.0
 #
 # MODALIA rerun (v11), flex. Identical to the reference run
-# config.eurelectric.flex_2030_cap10_h2push_gas35.yaml except for two input files:
+# config.eurelectric.flex_2030_cap10_h2push_gas35.yaml except for:
 #   - RES min/max:    data/agg_p_nom_validated_cap_MODALIA_11.csv
 #   - battery floors: data/battery_p_nom_min_11.csv
-# Both are built from the v10 files by scripts/eurelectric/build_modalia_v11_inputs.py
-# using data/modalia_v11_overrides.csv; see feedback/modalia_v11_changes.md.
+#   - gas floors:     data/gas_p_nom_min_11.csv (new; per-country minimum gas
+#                     power capacity, MW electric)
+#   - existing gas:   40-year lifetime (was 35), counted from the retrofit date
+#                     for refurbished CCGT/OCGT units
+# The CSVs are built by scripts/eurelectric/build_modalia_v11_inputs.py from
+# data/modalia_v11_overrides.csv; see feedback/modalia_v11_changes.md.
+# The file and run names keep "gas35" for continuity with the v10 pair.
 #
 # Use a fresh resources folder (new run name): the battery floors are applied in
 # prepare_sector_network, so prepared networks must not be reused from v10.
@@ -30,11 +35,16 @@ costs:
 
 existing_capacities:
   existing_lifetime:
-    CCGT: 35
-    OCGT: 35
+    CCGT: 40
+    OCGT: 40
+  retrofit_date_carriers:
+    - CCGT
+    - OCGT
 
 sector:
   battery_p_nom_min_file: data/battery_p_nom_min_11.csv
+  gas_p_nom_min_enable: true
+  gas_p_nom_min_file: data/gas_p_nom_min_11.csv
   imports:
     limit: 240
 

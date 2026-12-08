@@ -61,6 +61,10 @@ class ExistingCapacitiesConfig(ConfigModel):
         default_factory=dict,
         description="Lifetime (years) per carrier for existing plants without a decommissioning date, e.g. {CCGT: 35, OCGT: 35}. Empty: use the technology lifetime from costs.",
     )
+    retrofit_date_carriers: list[str] = Field(
+        default_factory=list,
+        description="Carriers (e.g. [CCGT, OCGT]) whose missing decommissioning date is estimated from the later of commissioning and retrofit date (DateRetrofit) instead of the commissioning date. Empty: always use the commissioning date.",
+    )
     default_heating_lifetime: int = Field(
         20,
         description="Default lifetime for heating technologies (years).",

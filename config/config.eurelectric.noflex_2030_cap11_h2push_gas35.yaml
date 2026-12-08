@@ -4,9 +4,14 @@
 #
 # MODALIA rerun (v11), no-flex counterpart of Flex_2030_cap11_H2push_gas35.
 # Identical to the reference run config.eurelectric.noflex_2030_cap10_h2push_gas35.yaml
-# except for two input files:
+# except for:
 #   - RES min/max:    data/agg_p_nom_validated_cap_MODALIA_11.csv
 #   - battery floors: data/battery_p_nom_min_11.csv
+#   - gas floors:     data/gas_p_nom_min_11.csv (new; per-country minimum gas
+#                     power capacity, MW electric)
+#   - existing gas:   40-year lifetime (was 35), counted from the retrofit date
+#                     for refurbished CCGT/OCGT units
+# The file and run names keep "gas35" for continuity with the v10 pair.
 # Demand-side flexibility off: industrial DSR, data-centre DSR, BEV smart
 # charging, V2G, residential heat DSM. Battery floors stay on.
 #
@@ -32,11 +37,16 @@ costs:
 
 existing_capacities:
   existing_lifetime:
-    CCGT: 35
-    OCGT: 35
+    CCGT: 40
+    OCGT: 40
+  retrofit_date_carriers:
+    - CCGT
+    - OCGT
 
 sector:
   battery_p_nom_min_file: data/battery_p_nom_min_11.csv
+  gas_p_nom_min_enable: true
+  gas_p_nom_min_file: data/gas_p_nom_min_11.csv
   imports:
     limit: 240
   residential_heat:
