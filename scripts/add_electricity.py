@@ -464,6 +464,99 @@ def set_transmission_costs(
     n.links.loc[dc_b, "capital_cost"] = costs
 
 
+def load_res_correction_factors(
+    calibration: dict | None,
+    renewable_params: dict,
+    default_cutout: str,
+    fn: str | None = None,
+) -> dict[str, pd.Series] | None:
+    """
+    Load per-country correction factors for renewable availability profiles.
+
+    Returns a mapping network carrier -> Series(country -> factor), or None if
+    calibration is disabled. The factor file must have been calibrated for the
+    cutout every calibrated technology uses; otherwise an error is raised (or a
+    warning, if `on_cutout_mismatch: warn`). See
+    `feedback/res_cf_calibration_plan.md`.
+    """
+    if not calibration or not calibration.get("enable", False):
+        return None
+
+    fn = fn or calibration["file"]
+    df = pd.read_csv(fn)
+    missing = {"country", "carrier", "factor", "calibration_cutout"} - set(df.columns)
+    if missing:
+        raise ValueError(f"RES correction factor file {fn} lacks columns {missing}")
+
+    target = calibration["calibration_cutout"]
+    file_cutouts = set(df["calibration_cutout"].dropna().unique())
+    if file_cutouts != {target}:
+        raise ValueError(
+            f"RES correction factor file {fn} was calibrated for {file_cutouts}, "
+            f"but `renewable_calibration.calibration_cutout` is '{target}'."
+        )
+    if df.duplicated(["country", "carrier"]).any():
+        raise ValueError(f"Duplicate (country, carrier) rows in {fn}")
+    if not (df["factor"] > 0).all():
+        raise ValueError(f"Non-positive correction factors in {fn}")
+
+    mismatch_action = calibration.get("on_cutout_mismatch", "error")
+    factors = {}
+    for file_carrier, network_carriers in calibration["carriers"].items():
+        sub = df[df["carrier"] == file_carrier]
+        if sub.empty:
+            continue
+        series = sub.set_index("country")["factor"].astype(float)
+        for car in network_carriers:
+            if car not in renewable_params:
+                continue
+            cutout = renewable_params[car].get("cutout", "default")
+            if cutout == "default":
+                cutout = default_cutout
+            if cutout != target:
+                msg = (
+                    f"RES correction factors were calibrated for cutout '{target}', "
+                    f"but {car} uses cutout '{cutout}'. Re-run "
+                    "scripts/eurelectric/calibrate_res_correction_factors.py for this cutout."
+                )
+                if mismatch_action == "error":
+                    raise ValueError(msg)
+                logger.warning(msg + " Applying the factors anyway.")
+            factors[car] = series
+    logger.info(
+        f"RES calibration: factors from {fn} (cutout {target}) for carriers {sorted(factors)}"
+    )
+    return factors
+
+
+def apply_res_correction_factors(
+    p_max_pu: pd.DataFrame, bus_country: pd.Series, factors: pd.Series, car: str
+) -> pd.DataFrame:
+    """
+    Scale `p_max_pu` columns by the factor of their country and clip at 1.
+
+    `bus_country` maps each column of `p_max_pu` to its ISO2 country. Countries
+    without a factor are left unchanged. Logs mean CF before/after per country
+    and the share of the scaled energy lost to clipping.
+    """
+    f = bus_country.map(factors).fillna(1.0)
+    if (f == 1.0).all():
+        return p_max_pu
+    scaled = p_max_pu * f
+    clipped = scaled.clip(upper=1.0)
+    for ct in sorted(bus_country[f != 1.0].unique()):
+        cols = bus_country.index[bus_country == ct]
+        before = p_max_pu[cols].mean().mean()
+        target = scaled[cols].mean().mean()
+        after = clipped[cols].mean().mean()
+        loss = 1 - after / target if target > 0 else 0.0
+        logger.info(
+            f"RES calibration {car} {ct}: factor {factors[ct]:.3f}, mean CF "
+            f"{before:.3f} -> {after:.3f} (clipping loss {loss:.1%})"
+        )
+    return clipped
+
+
 def attach_wind_and_solar(
     n: pypsa.Network,
     costs: pd.DataFrame,
@@ -473,6 +566,7 @@ def attach_wind_and_solar(
     line_length_factor: float = 1.0,
     landfall_lengths: dict = None,
     renewable_params: dict | None = None,
+    correction_factors: dict[str, pd.Series] | None = None,
 ) -> None:
     """
     Attach wind and solar generators to the network.
@@ -562,6 +656,14 @@ def attach_wind_and_solar(
 
             p_max_pu = ds["profile"].to_pandas()
             p_max_pu.columns = p_max_pu.columns.map(flatten)
+
+            if correction_factors and car in correction_factors:
+                bus_country = pd.Series(
+                    n.buses.country.reindex(buses).values, index=bus_bins
+                )
+                p_max_pu = apply_res_correction_factors(
+                    p_max_pu, bus_country, correction_factors[car], car
+                )
 
             if supcar == "offwind":
                 tech_params = renewable_params.get(car, {}) or {}
@@ -1318,6 +1420,12 @@ if __name__ == "__main__":
         params.line_length_factor,
         landfall_lengths,
         renewable_params=params.renewable,
+        correction_factors=load_res_correction_factors(
+            params.get("renewable_calibration"),
+            params.renewable,
+            params.get("default_cutout"),
+            fn=snakemake.input.get("res_correction_factors") or None,
+        ),
     )
 
     if "hydro" in renewable_carriers:

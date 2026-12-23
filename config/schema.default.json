@@ -3214,6 +3214,45 @@
         }
       }
     },
+    "RenewableCalibrationConfig": {
+      "description": "Configuration for top level `renewable_calibration` settings.\n\nScales the renewable availability profiles (`p_max_pu`) per country and\ncarrier with factors calibrated against observed capacity factors for the\nsame weather year. Applied once in `add_electricity`; rooftop PV and\nexisting renewable capacities inherit the scaled profiles.",
+      "properties": {
+        "enable": {
+          "default": false,
+          "description": "Scale renewable availability profiles with per-country correction factors.",
+          "type": "boolean"
+        },
+        "file": {
+          "default": "data/res_correction_factors_europe-2019-sarah3-era5.csv",
+          "description": "CSV with columns country, carrier, factor, calibration_cutout (others are documentation).",
+          "type": "string"
+        },
+        "calibration_cutout": {
+          "default": "europe-2019-sarah3-era5",
+          "description": "Cutout (weather data) the factors were calibrated for. Must match the cutout of every calibrated technology.",
+          "type": "string"
+        },
+        "carriers": {
+          "additionalProperties": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "description": "Maps a carrier in the factor file to the network carriers it scales. `solar rooftop` inherits from `solar`.",
+          "type": "object"
+        },
+        "on_cutout_mismatch": {
+          "default": "error",
+          "description": "What to do if a calibrated technology uses another cutout than `calibration_cutout`.",
+          "enum": [
+            "error",
+            "warn"
+          ],
+          "type": "string"
+        }
+      }
+    },
     "RenewableConfig": {
       "description": "Configuration for `renewable` settings.",
       "properties": {
@@ -10874,6 +10913,45 @@
               "type": "boolean"
             }
           }
+        }
+      }
+    },
+    "renewable_calibration": {
+      "description": "Configuration for top level `renewable_calibration` settings.\n\nScales the renewable availability profiles (`p_max_pu`) per country and\ncarrier with factors calibrated against observed capacity factors for the\nsame weather year. Applied once in `add_electricity`; rooftop PV and\nexisting renewable capacities inherit the scaled profiles.",
+      "properties": {
+        "enable": {
+          "default": false,
+          "description": "Scale renewable availability profiles with per-country correction factors.",
+          "type": "boolean"
+        },
+        "file": {
+          "default": "data/res_correction_factors_europe-2019-sarah3-era5.csv",
+          "description": "CSV with columns country, carrier, factor, calibration_cutout (others are documentation).",
+          "type": "string"
+        },
+        "calibration_cutout": {
+          "default": "europe-2019-sarah3-era5",
+          "description": "Cutout (weather data) the factors were calibrated for. Must match the cutout of every calibrated technology.",
+          "type": "string"
+        },
+        "carriers": {
+          "additionalProperties": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "description": "Maps a carrier in the factor file to the network carriers it scales. `solar rooftop` inherits from `solar`.",
+          "type": "object"
+        },
+        "on_cutout_mismatch": {
+          "default": "error",
+          "description": "What to do if a calibrated technology uses another cutout than `calibration_cutout`.",
+          "enum": [
+            "error",
+            "warn"
+          ],
+          "type": "string"
         }
       }
     },

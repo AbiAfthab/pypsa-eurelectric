@@ -1,0 +1,54 @@
+country,carrier,factor,raw_ratio,model_cf,eurostat_cf_2019,eurostat_cf_19_23,corrected_cf,member_country,note,calibration_cutout
+DK,onwind,1.0,0.638,0.472,0.301,0.299,0.472,True,Eurostat wind not split on/offshore (offshore fleet),europe-2019-sarah3-era5
+LV,onwind,1.0,0.765,0.294,0.225,0.251,0.294,False,fleet < 300 MW,europe-2019-sarah3-era5
+EE,onwind,0.768,0.768,0.327,0.251,0.26,0.251,False,applied,europe-2019-sarah3-era5
+NL,onwind,1.0,0.836,0.354,0.296,0.309,0.354,False,Eurostat wind not split on/offshore (offshore fleet),europe-2019-sarah3-era5
+IE,onwind,0.856,0.856,0.348,0.298,0.293,0.298,False,applied,europe-2019-sarah3-era5
+GB,onwind,1.0,0.894,0.358,0.32,0.32,0.358,False,Eurostat wind not split on/offshore (offshore fleet),europe-2019-sarah3-era5
+DE,onwind,1.0,0.976,0.247,0.241,0.23,0.247,True,Eurostat wind not split on/offshore (offshore fleet),europe-2019-sarah3-era5
+LU,onwind,1.0,0.984,0.252,0.248,0.263,0.252,False,fleet < 300 MW,europe-2019-sarah3-era5
+BE,onwind,1.0,1.003,0.31,0.311,0.308,0.31,False,Eurostat wind not split on/offshore (offshore fleet),europe-2019-sarah3-era5
+PL,onwind,1.0,1.035,0.287,0.297,0.298,0.287,False,within +/-10%,europe-2019-sarah3-era5
+FR,onwind,1.0,1.049,0.246,0.258,0.253,0.246,True,within +/-10%,europe-2019-sarah3-era5
+LT,onwind,1.159,1.159,0.277,0.321,0.276,0.321,False,applied,europe-2019-sarah3-era5
+SE,onwind,1.251,1.251,0.227,0.284,0.289,0.284,False,applied,europe-2019-sarah3-era5
+CZ,onwind,1.277,1.277,0.191,0.244,0.226,0.244,False,applied,europe-2019-sarah3-era5
+NO,onwind,1.0,1.415,0.193,0.273,0.309,0.193,False,fleet grew 70% in 2019 (statistic unreliable),europe-2019-sarah3-era5
+FI,onwind,1.493,1.493,0.213,0.318,0.323,0.318,False,applied,europe-2019-sarah3-era5
+ES,onwind,1.497,1.497,0.173,0.259,0.25,0.259,True,applied,europe-2019-sarah3-era5
+HU,onwind,1.5,1.545,0.165,0.255,0.233,0.247,False,capped (raw 1.55),europe-2019-sarah3-era5
+IT,onwind,1.5,1.556,0.142,0.221,0.212,0.213,True,capped (raw 1.56),europe-2019-sarah3-era5
+GR,onwind,1.5,1.586,0.162,0.257,0.265,0.243,True,capped (raw 1.59),europe-2019-sarah3-era5
+PT,onwind,1.5,1.695,0.177,0.3,0.281,0.265,False,capped (raw 1.69),europe-2019-sarah3-era5
+AT,onwind,1.5,1.874,0.143,0.268,0.244,0.214,False,capped (raw 1.87),europe-2019-sarah3-era5
+BG,onwind,1.5,1.894,0.113,0.214,0.237,0.17,False,capped (raw 1.89),europe-2019-sarah3-era5
+RO,onwind,1.5,2.143,0.119,0.255,0.258,0.178,False,capped (raw 2.14),europe-2019-sarah3-era5
+HR,onwind,1.5,2.542,0.107,0.272,0.266,0.161,False,capped (raw 2.54),europe-2019-sarah3-era5
+NO,solar,1.0,0.168,0.095,0.016,0.069,0.095,False,fleet < 300 MW,europe-2019-sarah3-era5
+PL,solar,1.0,0.68,0.122,0.083,0.087,0.122,False,fleet grew 171% in 2019 (statistic unreliable),europe-2019-sarah3-era5
+IT,solar,0.825,0.825,0.16,0.132,0.133,0.132,True,applied,europe-2019-sarah3-era5
+HR,solar,1.0,0.867,0.143,0.124,0.122,0.143,False,fleet < 300 MW,europe-2019-sarah3-era5
+ES,solar,1.0,0.868,0.182,0.158,0.186,0.182,True,fleet grew 85% in 2019 (statistic unreliable),europe-2019-sarah3-era5
+NL,solar,1.0,0.889,0.117,0.104,0.108,0.117,False,fleet grew 57% in 2019 (statistic unreliable),europe-2019-sarah3-era5
+DE,solar,0.893,0.893,0.121,0.108,0.108,0.108,True,applied,europe-2019-sarah3-era5
+FI,solar,1.0,0.912,0.102,0.093,0.091,0.102,False,fleet < 300 MW,europe-2019-sarah3-era5
+AT,solar,1.0,0.932,0.132,0.123,0.133,0.132,False,within +/-10%,europe-2019-sarah3-era5
+BE,solar,1.0,0.95,0.12,0.114,0.117,0.12,False,within +/-10%,europe-2019-sarah3-era5
+SK,solar,1.0,0.955,0.133,0.127,0.132,0.133,False,within +/-10%,europe-2019-sarah3-era5
+SI,solar,1.0,0.964,0.137,0.132,0.131,0.137,False,fleet < 300 MW,europe-2019-sarah3-era5
+CZ,solar,1.0,1.008,0.126,0.127,0.124,0.126,False,within +/-10%,europe-2019-sarah3-era5
+LT,solar,1.0,1.018,0.114,0.116,0.104,0.114,False,fleet < 300 MW,europe-2019-sarah3-era5
+BG,solar,1.0,1.02,0.153,0.156,0.157,0.153,False,within +/-10%,europe-2019-sarah3-era5
+EE,solar,1.0,1.028,0.107,0.11,0.137,0.107,False,fleet < 300 MW,europe-2019-sarah3-era5
+GB,solar,1.0,1.028,0.109,0.112,0.112,0.109,False,within +/-10%,europe-2019-sarah3-era5
+FR,solar,1.0,1.058,0.139,0.147,0.143,0.139,True,within +/-10%,europe-2019-sarah3-era5
+GR,solar,1.108,1.108,0.166,0.184,0.169,0.184,True,applied,europe-2019-sarah3-era5
+PT,solar,1.114,1.114,0.175,0.195,0.189,0.195,False,applied,europe-2019-sarah3-era5
+HU,solar,1.0,1.142,0.141,0.161,0.159,0.141,False,fleet grew 92% in 2019 (statistic unreliable),europe-2019-sarah3-era5
+SE,solar,1.0,1.259,0.108,0.136,0.124,0.108,False,fleet grew 67% in 2019 (statistic unreliable),europe-2019-sarah3-era5
+CH,solar,1.0,,0.144,,,0.144,False,no Eurostat 2019 value,europe-2019-sarah3-era5
+DK,solar,1.0,,0.111,,0.137,0.111,True,no Eurostat 2019 value,europe-2019-sarah3-era5
+IE,solar,1.0,,0.103,,0.109,0.103,False,no Eurostat 2019 value,europe-2019-sarah3-era5
+LU,solar,1.0,,0.123,,0.116,0.123,False,no Eurostat 2019 value,europe-2019-sarah3-era5
+LV,solar,1.0,,0.11,,0.135,0.11,False,no Eurostat 2019 value,europe-2019-sarah3-era5
+RO,solar,1.0,,0.144,,0.189,0.144,False,no Eurostat 2019 value,europe-2019-sarah3-era5

@@ -29,6 +29,9 @@ from scripts.lib.validation.config.load import LoadConfig
 from scripts.lib.validation.config.overpass_api import OverpassApiConfig
 from scripts.lib.validation.config.pypsa_eur import PypsaEurConfig
 from scripts.lib.validation.config.renewable import RenewableConfig
+from scripts.lib.validation.config.renewable_calibration import (
+    RenewableCalibrationConfig,
+)
 from scripts.lib.validation.config.run import RunConfig
 from scripts.lib.validation.config.scenario import ScenarioConfig
 from scripts.lib.validation.config.sector import SectorConfig
@@ -139,6 +142,10 @@ class ConfigSchema(BaseModel):
     renewable: RenewableConfig = Field(
         default_factory=RenewableConfig,
         description="Renewable energy technologies configuration.",
+    )
+    renewable_calibration: RenewableCalibrationConfig = Field(
+        default_factory=RenewableCalibrationConfig,
+        description="Per-country calibration of renewable capacity factors.",
     )
     conventional: ConventionalConfig = Field(
         default_factory=ConventionalConfig,

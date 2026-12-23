@@ -422,6 +422,23 @@ renewable:
     eia_correct_by_capacity: false
     eia_approximate_missing: false
 
+# docs in https://pypsa-eur.readthedocs.io/en/latest/configuration.html#renewable_calibration
+renewable_calibration:
+  enable: false
+  file: "data/res_correction_factors_europe-2019-sarah3-era5.csv"
+  calibration_cutout: "europe-2019-sarah3-era5"
+  carriers:
+    onwind:
+    - onwind
+    solar:
+    - solar
+    - "solar-hsat"
+    offwind:
+    - "offwind-ac"
+    - "offwind-dc"
+    - "offwind-float"
+  on_cutout_mismatch: error
+
 # docs in https://pypsa-eur.readthedocs.io/en/latest/configuration.html#conventional
 conventional:
   unit_commitment: false

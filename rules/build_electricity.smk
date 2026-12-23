@@ -797,6 +797,8 @@ rule add_electricity:
         countries=config_provider("countries"),
         snapshots=config_provider("snapshots"),
         renewable=config_provider("renewable"),
+        renewable_calibration=config_provider("renewable_calibration"),
+        default_cutout=config_provider("atlite", "default_cutout"),
         electricity=config_provider("electricity"),
         conventional=config_provider("conventional"),
         foresight=config_provider("foresight"),
@@ -810,6 +812,11 @@ rule add_electricity:
         unpack(input_profile_tech),
         unpack(input_class_regions),
         unpack(input_conventional),
+        res_correction_factors=lambda w: (
+            config_provider("renewable_calibration", "file")(w)
+            if config_provider("renewable_calibration", "enable")(w)
+            else []
+        ),
         base_network=resources("networks/base_s_{clusters}.nc"),
         costs=lambda w: resources(
             f"costs_{config_provider('costs', 'year')(w)}_processed.csv"
