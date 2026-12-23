@@ -19,7 +19,12 @@ from scripts._helpers import (
     set_scenario_config,
     update_config_from_wildcards,
 )
-from scripts.add_electricity import flatten, sanitize_carriers
+from scripts.add_electricity import (
+    apply_res_correction_factors,
+    flatten,
+    load_res_correction_factors,
+    sanitize_carriers,
+)
 from scripts.add_existing_baseyear import add_build_year_to_new_assets
 
 logger = logging.getLogger(__name__)
@@ -216,10 +221,15 @@ def disable_grid_expansion_if_limit_hit(n):
                 n.global_constraints.drop(name, inplace=True)
 
 
-def adjust_renewable_profiles(n, input_profiles, params, year):
+def adjust_renewable_profiles(n, input_profiles, params, year, correction_factors=None):
     """
     Adjusts renewable profiles according to the renewable technology specified,
     using the latest year below or equal to the selected year.
+
+    If ``correction_factors`` (network carrier -> Series(country -> factor), see
+    ``add_electricity.load_res_correction_factors``) is given, the refreshed
+    profiles are scaled per country exactly as in ``add_electricity``;
+    otherwise new-build assets of later horizons would lose the calibration.
     """
 
     # temporal clustering
@@ -243,7 +253,16 @@ def adjust_renewable_profiles(n, input_profiles, params, year):
             )
 
             p_max_pu = ds["profile"].sel(year=closest_year).to_pandas()
+            buses = p_max_pu.columns.get_level_values("bus")
             p_max_pu.columns = p_max_pu.columns.map(flatten) + f" {carrier}"
+
+            if correction_factors and carrier in correction_factors:
+                bus_country = pd.Series(
+                    n.buses.country.reindex(buses).values, index=p_max_pu.columns
+                )
+                p_max_pu = apply_res_correction_factors(
+                    p_max_pu, bus_country, correction_factors[carrier], carrier
+                )
 
             # temporal_clustering
             p_max_pu = p_max_pu.groupby(snapshotmaps).mean()
@@ -359,7 +378,15 @@ if __name__ == "__main__":
 
     n = pypsa.Network(snakemake.input.network)
 
-    adjust_renewable_profiles(n, snakemake.input, snakemake.params, year)
+    correction_factors = load_res_correction_factors(
+        snakemake.params.get("renewable_calibration"),
+        snakemake.params.renewable,
+        snakemake.params.get("default_cutout"),
+        fn=snakemake.input.get("res_correction_factors") or None,
+    )
+    adjust_renewable_profiles(
+        n, snakemake.input, snakemake.params, year, correction_factors
+    )
 
     add_build_year_to_new_assets(n, year)
 

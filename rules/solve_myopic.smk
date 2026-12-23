@@ -71,6 +71,9 @@ rule add_brownfield:
         snapshots=config_provider("snapshots"),
         drop_leap_day=config_provider("enable", "drop_leap_day"),
         carriers=config_provider("electricity", "renewable_carriers"),
+        renewable=config_provider("renewable"),
+        renewable_calibration=config_provider("renewable_calibration"),
+        default_cutout=config_provider("atlite", "default_cutout"),
         heat_pump_sources=config_provider("sector", "heat_pump_sources"),
         tes=config_provider("sector", "tes"),
         dynamic_ptes_capacity=config_provider(
@@ -78,6 +81,13 @@ rule add_brownfield:
         ),
     input:
         unpack(input_profile_tech_brownfield),
+        # same per-country RES correction factors as add_electricity, so that
+        # profiles refreshed here for new-build assets stay calibrated
+        res_correction_factors=lambda w: (
+            config_provider("renewable_calibration", "file")(w)
+            if config_provider("renewable_calibration", "enable")(w)
+            else []
+        ),
         network=resources(
             "networks/base_s_{clusters}_{opts}_{sector_opts}_{planning_horizons}.nc"
         ),
