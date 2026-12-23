@@ -359,6 +359,69 @@ def gas_capacity_floor(n, snapshots, snakemake):
         )
 
 
+def electrolyser_capacity_floor(n, snapshots, snakemake):
+    """
+    Per-country minimum electrolyser capacity, in MW electric (input side).
+
+    Counts every ``H2 Electrolysis`` link in the country: fixed capacity built in
+    earlier horizons plus the extendable capacity of this horizon. Where existing
+    capacity already meets the floor, no constraint is added.
+
+    Enabled with ``sector.electrolyser_p_nom_min_enable``; values from
+    ``sector.electrolyser_p_nom_min_file`` (index country, carrier
+    ``H2 Electrolysis``; header rows year x min/max, like the battery floor
+    file). Empty cells and countries outside the model are skipped.
+    """
+    sector = snakemake.config.get("sector", {})
+    if not sector.get("electrolyser_p_nom_min_enable", False):
+        return
+
+    fn = sector["electrolyser_p_nom_min_file"]
+    year = snakemake.wildcards["planning_horizons"]
+    table = pd.read_csv(fn, index_col=[0, 1], header=[0, 1])
+    year_key = next((k for k in (str(year), int(year)) if k in table.columns.get_level_values(0)), None)
+    if year_key is None:
+        logger.info(f"Electrolyser capacity floor: no values for {year} in {fn}")
+        return
+    floors = pd.to_numeric(table[year_key]["min"], errors="coerce").dropna()
+    unknown = set(floors.index.get_level_values(1)) - {"H2 Electrolysis"}
+    if unknown:
+        raise ValueError(f"Electrolyser capacity floor: unknown carriers {sorted(unknown)}")
+
+    ely = n.links[n.links.carrier == "H2 Electrolysis"]
+    country = ely.bus0.map(n.buses.country)
+    m = n.model
+    for (ct, _), floor_mw in floors.items():
+        in_ct = ely[country == ct]
+        if in_ct.empty:
+            continue
+        fixed = in_ct[~in_ct.p_nom_extendable]
+        ext = in_ct[in_ct.p_nom_extendable]
+        existing_mw = fixed.p_nom.sum()
+        gap = floor_mw - existing_mw
+        if gap <= 0:
+            logger.info(
+                f"Electrolyser floor {ct} {year}: existing {existing_mw / 1e3:.2f} GW "
+                f">= floor {floor_mw / 1e3:.2f} GW, no constraint"
+            )
+            continue
+        if ext.empty:
+            logger.warning(
+                f"Electrolyser floor {ct} {year}: {gap / 1e3:.2f} GW missing but no "
+                "extendable electrolysers in this country; floor not applied"
+            )
+            continue
+        m.add_constraints(
+            m["Link-p_nom"].loc[ext.index].sum() >= gap,
+            name=f"electrolyser_capacity_floor-{ct}",
+        )
+        logger.info(
+            f"Electrolyser floor {ct} {year}: existing {existing_mw / 1e3:.2f} GW, "
+            f"floor {floor_mw / 1e3:.2f} GW -> at least {gap / 1e3:.2f} GW new "
+            f"({len(ext)} extendable links)"
+        )
+
+
 def custom_extra_functionality(n, snapshots, snakemake):
     """
     Add custom extra functionality constraints.
@@ -378,3 +441,7 @@ def custom_extra_functionality(n, snapshots, snakemake):
     # Per-country minimum gas power capacity (no-op unless
     # sector.gas_p_nom_min_enable is true)
     gas_capacity_floor(n, snapshots, snakemake)
+
+    # Per-country minimum electrolyser capacity (no-op unless
+    # sector.electrolyser_p_nom_min_enable is true)
+    electrolyser_capacity_floor(n, snapshots, snakemake)

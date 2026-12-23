@@ -2695,6 +2695,80 @@ def _distribute_country_min_by_pop(
     return remaining_min * weights
 
 
+def apply_phs_p_nom_min(
+    n: pypsa.Network,
+    path: str,
+    investment_year: int,
+    pop_layout: pd.DataFrame,
+    default_max_hours: float = 6.0,
+) -> None:
+    """
+    Raise pumped-hydro (PHS) power capacity per country to a minimum.
+
+    PHS is exogenous (not extendable). Where a country's PHS fleet is below the
+    floor for ``investment_year``, its existing units are scaled up (energy
+    scales with them, ``max_hours`` unchanged); a country without PHS gets one
+    new unit at its most populated node with ``default_max_hours``. PHS is never
+    lowered. File layout as the battery floor file, carrier ``PHS``.
+    """
+    table = pd.read_csv(path, index_col=[0, 1], header=[0, 1])
+    year_key = next(
+        (k for k in (str(investment_year), investment_year) if k in table.columns.get_level_values(0)),
+        None,
+    )
+    if year_key is None:
+        logger.info(f"PHS p_nom_min: no values for {investment_year} in {path}")
+        return
+    floors = pd.to_numeric(table[year_key]["min"], errors="coerce").dropna()
+    unknown = set(floors.index.get_level_values(1)) - {"PHS"}
+    if unknown:
+        raise ValueError(f"PHS p_nom_min: unknown carriers {sorted(unknown)}")
+
+    phs = n.storage_units[n.storage_units.carrier == "PHS"]
+    if phs.empty:
+        logger.warning("PHS p_nom_min: network has no PHS units; skipped")
+        return
+    template = phs.iloc[0]
+    phs_country = phs.bus.map(n.buses.country)
+    ac_countries = set(n.buses.loc[n.buses.carrier == "AC", "country"])
+    for (ct, _), floor_mw in floors.items():
+        if ct not in ac_countries:
+            continue
+        units = phs.index[phs_country == ct]
+        current = n.storage_units.loc[units, "p_nom"].sum()
+        if current >= floor_mw:
+            logger.info(
+                f"PHS p_nom_min {ct} {investment_year}: model {current / 1e3:.2f} GW "
+                f">= floor {floor_mw / 1e3:.2f} GW, unchanged"
+            )
+            continue
+        if current > 0:
+            n.storage_units.loc[units, "p_nom"] *= floor_mw / current
+        else:
+            nodes = pop_layout.index[pop_layout.ct == ct] if "ct" in pop_layout else pd.Index([])
+            if nodes.empty:
+                nodes = n.buses.index[(n.buses.carrier == "AC") & (n.buses.country == ct)]
+                node = nodes[0]
+            else:
+                node = pop_layout.loc[nodes, "fraction"].idxmax()
+            n.add(
+                "StorageUnit",
+                f"{node} PHS new",
+                bus=node,
+                carrier="PHS",
+                p_nom=floor_mw,
+                p_nom_extendable=False,
+                max_hours=default_max_hours,
+                efficiency_store=template.efficiency_store,
+                efficiency_dispatch=template.efficiency_dispatch,
+                cyclic_state_of_charge=True,
+            )
+        logger.info(
+            f"PHS p_nom_min {ct} {investment_year}: model {current / 1e3:.2f} GW "
+            f"-> {floor_mw / 1e3:.2f} GW"
+        )
+
+
 def apply_battery_p_nom_min(
     n: pypsa.Network,
     limits: pd.Series,
@@ -7564,6 +7638,15 @@ if __name__ == "__main__":
             pop_layout=pop_layout,
             include_existing=options["battery_p_nom_min_include_existing"],
             carriers=["battery"],
+        )
+
+    if options.get("phs_p_nom_min_enable", False):
+        apply_phs_p_nom_min(
+            n=n,
+            path=options["phs_p_nom_min_file"],
+            investment_year=investment_year,
+            pop_layout=pop_layout,
+            default_max_hours=6.0,  # = renewable.hydro.PHS_max_hours default
         )
 
     attach_stores(

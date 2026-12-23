@@ -330,6 +330,34 @@ class SectorEurelectricConfigUpdater(ConfigUpdater):
                     description="CSV file with per-country minimum gas power capacity (MW electric); same layout as the battery floor file, carrier 'gas'.",
                 ),
             ),
+            electrolyser_p_nom_min_enable=(
+                bool,
+                Field(
+                    False,
+                    description="Enable per-country minimum electrolyser capacity (existing + new H2 Electrolysis, MW electric), applied in custom_extra_functionality.",
+                ),
+            ),
+            electrolyser_p_nom_min_file=(
+                str,
+                Field(
+                    "data/electrolyser_p_nom_min.csv",
+                    description="CSV file with per-country minimum electrolyser capacity (MW electric); same layout as the battery floor file, carrier 'H2 Electrolysis'.",
+                ),
+            ),
+            phs_p_nom_min_enable=(
+                bool,
+                Field(
+                    False,
+                    description="Raise pumped-hydro (PHS) power capacity per country to at least the value in phs_p_nom_min_file for the planning year; never lowers existing PHS.",
+                ),
+            ),
+            phs_p_nom_min_file=(
+                str,
+                Field(
+                    "data/phs_p_nom_min.csv",
+                    description="CSV file with per-country minimum PHS power capacity (MW); same layout as the battery floor file, carrier 'PHS'.",
+                ),
+            ),
         )
 
         return self._apply_updates(

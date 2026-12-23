@@ -1042,6 +1042,10 @@ sector:
   home_battery_min_hours: 0
   gas_p_nom_min_enable: false
   gas_p_nom_min_file: data/gas_p_nom_min.csv
+  electrolyser_p_nom_min_enable: false
+  electrolyser_p_nom_min_file: data/electrolyser_p_nom_min.csv
+  phs_p_nom_min_enable: false
+  phs_p_nom_min_file: data/phs_p_nom_min.csv
 
 # docs in https://pypsa-eur.readthedocs.io/en/latest/configuration.html#industry
 industry:
